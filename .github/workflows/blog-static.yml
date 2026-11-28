@@ -1,0 +1,38 @@
+# Blog (/blog/): RSS feed (blog/feed.xml) and share pages for each article (blog/p/<slug>/),
+# built with tools/static.mjs from oluengo/mado and committed here so GitHub Pages publishes them.
+# Every 3 hours and by hand ("Run workflow").
+name: Blog static files
+
+on:
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog-static
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: oluengo/mado
+          path: _mado
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build blog/feed.xml and blog/p/
+        run: node _mado/tools/static.mjs --dir blog --url https://oluengo.github.io/blog/
+      - name: Commit the changes
+        run: |
+          rm -rf _mado
+          git add -A blog
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Blog: update RSS feed and article pages"
+          git push
