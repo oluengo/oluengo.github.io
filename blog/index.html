@@ -4,14 +4,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Security, as in Mado: only this site's own code runs; relays, images, videos, Google Fonts and YouTube are allowed. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src * data: blob:; media-src * data: blob:; connect-src 'self' https: wss: ws:; frame-src 'self' https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>Blog</title>
 <meta name="mado-npub" content="npub1vuf2g6s0mcjr34lhkg2vvtj4x65w29xn28nznw9fhcqcpyr4zc9q6myguj">
 <link rel="icon" href="/mado/assets/img/logo.svg" type="image/svg+xml">
 <link rel="icon" href="/mado/assets/img/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/mado/assets/img/logo-180.png">
 <link rel="stylesheet" href="/mado/assets/css/base.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js" defer></script>
+<script src="/mado/assets/js/vendor/marked.min.js" defer></script>
+<script src="/mado/assets/js/vendor/purify.min.js" defer></script>
 <script src="/mado/assets/js/vendor/nostr-verify.js" defer></script>
 <script src="/mado/assets/js/i18n.js" defer></script>
 <script src="/mado/assets/js/core.js" defer></script>
